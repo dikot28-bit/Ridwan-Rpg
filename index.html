@@ -8,7 +8,6 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -23,8 +22,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,#070b26 0%,#0d1
 .lvl{font-family:'Press Start 2P',monospace;font-size:22px;color:#f5d06f;text-shadow:2px 2px 0 #0d1440}
 .sub{font-size:12px;color:#aab4e8;margin-top:6px}
 .ptitle{font-weight:700;font-size:14px;margin-bottom:12px;color:#fff}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tab{flex:1;padding:10px 4px;border-radius:8px;border:2px solid #2b3a8f;background:#101a4e;
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.tab{flex:0 0 auto;padding:10px 14px;border-radius:8px;border:2px solid #2b3a8f;background:#101a4e;
   color:#8d97cf;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
 .tab.on{background:#2b3a8f;color:#fff;border-color:#cdd6ff}
 .quest{display:flex;align-items:center;width:100%;gap:6px;background:rgba(13,20,64,.55);
@@ -40,8 +39,8 @@ body{margin:0;min-height:100vh;background:linear-gradient(180deg,#070b26 0%,#0d1
   border-radius:4px;padding:4px 5px;white-space:nowrap}
 .barO{height:12px;border-radius:6px;background:#0d1440;border:1px solid #3a4aa0;overflow:hidden}
 .barI{height:100%;border-radius:6px;transition:width .4s ease}
-.srow{display:flex;justify-content:space-between;font-size:13px;color:#aab4e8;margin-bottom:8px}
-.srow b{color:#fff}
+.srow{display:flex;justify-content:space-between;font-size:13px;color:#aab4e8;margin-bottom:8px;gap:8px}
+.srow b{color:#fff;text-align:right}
 input,textarea{padding:10px 12px;border-radius:8px;border:1px solid #3a4aa0;background:#0d1440;
   color:#fff;font-size:14px;font-family:inherit;width:100%}
 textarea{font-family:monospace;font-size:11px;height:130px;resize:vertical}
@@ -52,9 +51,37 @@ textarea{font-family:monospace;font-size:11px;height:130px;resize:vertical}
 .col{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .hint{font-size:11px;color:#8d97cf;margin-top:10px;line-height:1.5}
 .foot{text-align:center;font-size:10px;color:#5a66a8;margin:18px 0 8px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mnav b{font-size:15px}
+.mbtn{width:38px;height:38px;border-radius:8px;border:2px solid #3a4aa0;background:#101a4e;
+  color:#cdd6ff;font-size:16px;font-family:inherit;cursor:pointer}
+.mbtn:disabled{opacity:.3}
+.drow{display:flex;align-items:center;gap:8px;width:100%;background:rgba(13,20,64,.55);
+  border:1px solid #3a4aa0;border-radius:8px;padding:8px 10px;margin-bottom:6px;
+  font-family:inherit;font-size:13px;color:#e8ecff;cursor:pointer}
+.drow.sel{border-color:#f5d06f}
+.drow.today{border-color:#8db4ff}
+.dnum{width:52px;font-weight:700;color:#fff}
+.dnum small{display:block;font-weight:400;color:#8d97cf;font-size:10px}
+.dots{flex:1;display:flex;gap:5px}
+.dot{width:20px;height:20px;border-radius:5px;background:#0d1440;border:1px solid #3a4aa0;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;opacity:.35}
+.dot.on{background:#20315f;border-color:#f5d06f;opacity:1}
+.dcount{font-size:12px;color:#8d97cf;width:32px;text-align:right}
+.strow{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px}
+.stlabel{flex:1;display:flex;align-items:center;gap:8px}
+.stpct{width:44px;text-align:right;font-weight:700;color:#fff;font-size:13px}
+.stbar{flex:1.2;height:10px;border-radius:5px;background:#0d1440;border:1px solid #3a4aa0;overflow:hidden}
+.stbar i{display:block;height:100%;background:#6fe3b0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#f5d06f;color:#0d1440;
   font-family:'Press Start 2P',monospace;font-size:9px;padding:10px 14px;border-radius:8px;
   box-shadow:0 4px 12px rgba(0,0,0,.5);z-index:50;display:none}
+#lvlup{position:fixed;inset:0;background:rgba(7,11,38,.85);z-index:60;display:none;
+  align-items:center;justify-content:center;padding:24px}
+#lvlup .box{background:linear-gradient(180deg,#2b3a8f,#16215e);border:2px solid #f5d06f;border-radius:12px;
+  padding:24px;text-align:center;max-width:340px;box-shadow:0 0 40px rgba(245,208,111,.35)}
+#lvlup .big{font-family:'Press Start 2P',monospace;font-size:16px;color:#f5d06f;margin-bottom:12px;
+  text-shadow:2px 2px 0 #0d1440}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f5d06f;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -74,7 +101,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         <div class="sub" id="streak">🔥 streak 0 hari</div>
       </div>
     </div>
-    <div style="margin-top:14px">
+    <div class="sub" id="nowline" style="margin-top:10px"></div>
+    <div style="margin-top:10px">
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#aab4e8;margin-bottom:4px">
         <span>XP</span><span id="xpLabel">0 / 300 → Lv 2</span>
       </div>
@@ -82,17 +110,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     </div>
   </div>
 
-  <div class="tabs">
+  <div class="tabs" id="tabbar">
     <button class="tab on" data-tab="quest">Quest</button>
+    <button class="tab" data-tab="riwayat">Riwayat</button>
+    <button class="tab" data-tab="stats">Statistik</button>
     <button class="tab" data-tab="goal">Goals</button>
     <button class="tab" data-tab="misi">Misi</button>
     <button class="tab" data-tab="data">Data</button>
   </div>
 
   <div id="content"></div>
-  <div class="foot">Fokus 3 bulan pertama: 60% Fisik · 25% Ilmu · 15% Keuangan · PWA v1</div>
+  <div class="foot">Fokus 3 bulan pertama: 60% Fisik · 25% Ilmu · 15% Keuangan · PWA v2.1</div>
 </div>
 <div id="toast"></div>
+<div id="lvlup"><div class="box">
+  <div class="big">LEVEL UP!</div>
+  <div id="lvlupTxt" style="font-size:14px;line-height:1.6;color:#e8ecff"></div>
+  <button class="btn" style="margin-top:16px;width:100%" onclick="claimLevel()">Lanjut ✓</button>
+</div></div>
 
 <script>
 // ================= KONFIG =================
@@ -113,25 +148,34 @@ const SPECIAL=[
  {id:'cv',icon:'🪪',label:'CV & LinkedIn diperbarui versi pasca-tesis',xp:30},
  {id:'target_dd',icon:'🛡️',label:'Tetapkan target dana darurat (3–6× pengeluaran bulanan)',xp:20}];
 const TITLES=[[1,'Rookie'],[3,'Disciplined'],[5,'Consistent'],[8,'Momentum'],[12,'Veteran'],[17,'Elite'],[24,'Master of Systems']];
+const REWARDS=[[2,'Nonton bioskop 🎬'],[3,'Satu hari bebas tugas & masak 🛋️'],[5,'Gear olahraga / aksesori basket 🏀'],[8,'Makan proper berdua — dianggarkan, tanpa rasa bersalah 🍽️'],[12,'Reward besar pilihanmu (sepatu / jersey / buku) 👟']];
+const MONTHS=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DAYS=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const XP_LV=300, W_START=85, W_TARGET=80, KEY='ridwan-rpg-v1';
 
 // ================= STATE =================
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
-S=Object.assign({dailyLog:{},weeklyLog:{},special:{},weights:[],finance:{target:0,current:0},codex:0},S||{});
-let tab='quest';
+S=Object.assign({dailyLog:{},weeklyLog:{},special:{},weights:[],finance:{},codex:0,lastLevel:1,lastExport:null},S||{});
+S.finance=Object.assign({target:0,base:0,monthly:{}},S.finance||{});
+if(S.finance.current&&!S.finance.base){S.finance.base=S.finance.current;delete S.finance.current}
+if(!S.finance.monthly)S.finance.monthly={};
+let tab='quest', selDate=null;
+const now0=new Date(); let histY=now0.getFullYear(), histM=now0.getMonth();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Gagal menyimpan: '+e)}}
 
 // ================= UTIL =================
 const pad=n=>String(n).padStart(2,'0');
-const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const weekKey=()=>{const d=new Date();const day=(d.getDay()+6)%7;const m=new Date(d);m.setDate(d.getDate()-day);
-  return m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(m.getDate())};
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=()=>keyOf(new Date());
+const weekKey=()=>{const d=new Date();const day=(d.getDay()+6)%7;const m=new Date(d);m.setDate(d.getDate()-day);return keyOf(m)};
 const dstr=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('id-ID',{day:'numeric',month:'short'})};
+const dstrFull=k=>{const[a,b,c]=k.split('-').map(Number);const d=new Date(a,b-1,c);return DAYS[d.getDay()]+', '+c+' '+MONTHS[b-1]+' '+a};
 const rp=n=>n?'Rp '+Math.round(n).toLocaleString('id-ID'):'—';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';
   clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800)}
+function daysAgoKey(n){const d=new Date();d.setDate(d.getDate()-n);return keyOf(d)}
 
 // ================= HITUNG =================
 function calcXP(){let x=0;
@@ -142,43 +186,78 @@ function calcStreak(){
  const clear=k=>{const d=S.dailyLog[k];return d&&DAILY.filter(q=>d[q.id]).length>=3};
  let n=0;const c=new Date();
  if(!clear(todayKey()))c.setDate(c.getDate()-1);
- for(;;){const k=c.getFullYear()+'-'+pad(c.getMonth()+1)+'-'+pad(c.getDate());
-  if(clear(k)){n++;c.setDate(c.getDate()-1)}else break}return n}
+ for(;;){const k=keyOf(c);if(clear(k)){n++;c.setDate(c.getDate()-1)}else break}return n}
+function firstKey(){const ks=Object.keys(S.dailyLog).sort();return ks.length?ks[0]:todayKey()}
+function pctQ(qid,N){const f=firstKey();let num=0,den=0;
+ for(let i=0;i<N;i++){const k=daysAgoKey(i);if(k<f)break;den++;
+  if(S.dailyLog[k]&&S.dailyLog[k][qid])num++}
+ return den?Math.round(num/den*100):null}
+function xpMonth(y,m){const pre=y+'-'+pad(m+1);let x=0;
+ for(const[k,d]of Object.entries(S.dailyLog))if(k.startsWith(pre))DAILY.forEach(q=>{if(d[q.id])x+=q.xp});
+ for(const[k,w]of Object.entries(S.weeklyLog))if(k.startsWith(pre))WEEKLY.forEach(q=>{if(w[q.id])x+=q.xp});
+ return x}
+function finCurrent(){let t=S.finance.base||0;
+ for(const v of Object.values(S.finance.monthly))t+=(v.inc||0)-(v.exp||0);return t}
+let statY=now0.getFullYear(), statM=now0.getMonth();
+function sNav(dir){statM+=dir;if(statM<0){statM=11;statY--}if(statM>11){statM=0;statY++}render()}
 
 // ================= AKSI =================
 function tDaily(id){const k=todayKey();const c=Object.assign({},S.dailyLog[k]||{});c[id]=!c[id];
  S.dailyLog[k]=c;if(c[id])toast('+'+DAILY.find(q=>q.id===id).xp+' XP');save();render()}
+function tHist(id){if(!selDate)return;const c=Object.assign({},S.dailyLog[selDate]||{});c[id]=!c[id];
+ S.dailyLog[selDate]=c;save();render()}
 function tWeekly(id){const k=weekKey();const c=Object.assign({},S.weeklyLog[k]||{});const on=!c[id];c[id]=on;
  S.weeklyLog[k]=c;if(id==='extract')S.codex=Math.max(0,S.codex+(on?1:-1));
  if(on)toast('+'+WEEKLY.find(q=>q.id===id).xp+' XP');save();render()}
 function tSpecial(id){const on=!S.special[id];S.special[id]=on;
  if(on)toast('+'+SPECIAL.find(q=>q.id===id).xp+' XP');save();render()}
+function selDay(k){selDate=(selDate===k)?null:k;render();
+ if(selDate)setTimeout(()=>{const el=document.getElementById('editPanel');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function mNav(dir){histM+=dir;if(histM<0){histM=11;histY--}if(histM>11){histM=0;histY++}selDate=null;render()}
 function addWeight(){const v=document.getElementById('wIn').value.replace(',','.');const kg=parseFloat(v);
  if(!kg||kg<40||kg>200){toast('Isi angka yang wajar');return}
  const k=todayKey();S.weights=S.weights.filter(w=>w.date!==k);S.weights.push({date:k,kg:kg});
+ S.weights.sort((a,b)=>a.date<b.date?-1:1);
  const wk=weekKey();S.weeklyLog[wk]=Object.assign({},S.weeklyLog[wk]||{},{timbang:true});
  save();toast('Berat tercatat · +30 XP');render()}
-function saveFin(){
+function saveTarget(){
  const t=parseFloat(document.getElementById('fT').value.replace(/[.,\s]/g,''));
- const c=parseFloat(document.getElementById('fC').value.replace(/[.,\s]/g,''));
- if(!isNaN(t))S.finance.target=t;if(!isNaN(c))S.finance.current=c;
- save();toast('Data keuangan diperbarui');render()}
+ if(!isNaN(t)&&t>0){S.finance.target=t;save();toast('Target dana darurat disimpan');render()}
+ else toast('Isi angka target dulu')}
+function saveBase(){
+ const b=parseFloat(document.getElementById('fB').value.replace(/[.,\s]/g,''));
+ if(!isNaN(b)&&b>=0){S.finance.base=b;save();toast('Saldo awal disimpan');render()}
+ else toast('Isi angka saldo awal')}
+function saveMonth(){
+ const ym=document.getElementById('fM').value;
+ if(!ym){toast('Pilih bulan dulu');return}
+ const inc=parseFloat((document.getElementById('fInc').value||'').replace(/[.,\s]/g,''))||0;
+ const exp=parseFloat((document.getElementById('fExp').value||'').replace(/[.,\s]/g,''))||0;
+ if(!inc&&!exp){toast('Isi income & expenses');return}
+ S.finance.monthly[ym]={inc:inc,exp:exp};save();
+ const sur=inc-exp;
+ toast(sur>=0?('Surplus +Rp '+sur.toLocaleString('id-ID')):('Defisit −Rp '+Math.abs(sur).toLocaleString('id-ID')));
+ render()}
 function doExport(){
  const out=Object.assign({diekspor:todayKey(),xp:calcXP(),streak:calcStreak()},S);
  document.getElementById('ioBox').value=JSON.stringify(out,null,1);
- document.getElementById('ioBox').focus();document.getElementById('ioBox').select()}
+ S.lastExport=todayKey();save();
+ document.getElementById('ioBox').focus();document.getElementById('ioBox').select();render()}
 function doImport(){
  const raw=document.getElementById('ioBox').value.trim();
  if(!raw){toast('Tempel teks ekspor dulu');return}
  if(!confirm('Impor akan MENIMPA data saat ini dengan data dari teks. Lanjutkan?'))return;
  try{const j=JSON.parse(raw);
   S={dailyLog:j.dailyLog||{},weeklyLog:j.weeklyLog||{},special:j.special||{},
-     weights:j.weights||[],finance:j.finance||{target:0,current:0},codex:j.codex||0};
+     weights:j.weights||[],finance:Object.assign({target:0,base:0,monthly:{}},j.finance||{}),codex:j.codex||0,
+     lastLevel:j.lastLevel||1,lastExport:j.lastExport||null};
   save();toast('Data berhasil diimpor');render()}
  catch(e){alert('Teks tidak valid: '+e)}}
+function claimLevel(){S.lastLevel=Math.floor(calcXP()/XP_LV)+1;save();
+ document.getElementById('lvlup').style.display='none';toast('Reward diklaim! 🎁')}
 
-// ================= RENDER =================
-function qRow(q,done,fn){return '<button class="quest'+(done?' done':'')+'" onclick="'+fn+'(\''+q.id+'\')">'+
+// ================= RENDER PARTS =================
+function qRowH(q,done,fn){return '<button class="quest'+(done?' done':'')+'" onclick="'+fn+'(\''+q.id+'\')">'+
  '<span class="cb'+(done?' on':'')+'">'+(done?'✓':'')+'</span>'+
  '<span class="qi">'+q.icon+'</span><span class="ql">'+esc(q.label)+'</span>'+
  '<span class="xp">+'+q.xp+'</span></button>'}
@@ -191,7 +270,23 @@ function spark(){const pts=S.weights.slice(-10);if(pts.length<2)return'';
  return '<svg width="100%" viewBox="0 0 '+W+' '+H+'" style="display:block;margin-top:12px">'+
   '<line x1="4" x2="'+(W-4)+'" y1="'+y(W_TARGET)+'" y2="'+y(W_TARGET)+'" stroke="#6fe3b0" stroke-dasharray="4 4" opacity=".6"/>'+
   '<path d="'+p+'" fill="none" stroke="#6fe3b0" stroke-width="2" stroke-linecap="round"/>'+dots+'</svg>'}
+function barsMonth(y,m){const n=new Date();
+ const isCur=(y===n.getFullYear()&&m===n.getMonth());
+ const total=new Date(y,m+1,0).getDate();
+ const W=320,H=80,bw=W/total;let out='';
+ for(let day=1;day<=total;day++){
+  const k=y+'-'+pad(m+1)+'-'+pad(day);
+  const future=isCur&&day>n.getDate();
+  const d=S.dailyLog[k]||{};const c=DAILY.filter(q=>d[q.id]).length;
+  const hh=c/5*(H-22);const x=(day-1)*bw+1;
+  const col=future?'transparent':(c>=3?'#6fe3b0':(c>0?'#f5d06f':'#3a4aa0'));
+  if(!future)out+='<rect x="'+x+'" y="'+(H-16-hh)+'" width="'+Math.max(bw-2,1.5)+'" height="'+Math.max(hh,2)+'" rx="1.5" fill="'+col+'"/>';
+  if(day===1||day%5===0)out+='<text x="'+(x+bw/2)+'" y="'+(H-4)+'" font-size="7" fill="#8d97cf" text-anchor="middle">'+day+'</text>'}
+ const ty=H-16-(3/5*(H-22));
+ return '<svg width="100%" viewBox="0 0 '+W+' '+H+'" style="display:block">'+out+
+  '<line x1="0" x2="'+W+'" y1="'+ty+'" y2="'+ty+'" stroke="#8db4ff" stroke-dasharray="3 4" opacity=".5"/></svg>'}
 
+// ================= RENDER =================
 function render(){
  const xp=calcXP(),lvl=Math.floor(xp/XP_LV)+1,inLv=xp%XP_LV,streak=calcStreak();
  let title='Rookie';TITLES.forEach(t=>{if(lvl>=t[0])title=t[1]});
@@ -201,16 +296,84 @@ function render(){
  document.getElementById('xpLabel').textContent=inLv+' / '+XP_LV+' → Lv '+(lvl+1);
  document.getElementById('xpBar').style.width=(inLv/XP_LV*100)+'%';
  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const n=new Date();
+ document.getElementById('nowline').textContent='📅 '+DAYS[n.getDay()]+', '+n.getDate()+' '+MONTHS[n.getMonth()]+' '+n.getFullYear()+' · '+pad(n.getHours())+':'+pad(n.getMinutes());
 
- const today=S.dailyLog[todayKey()]||{},week=S.weeklyLog[weekKey()]||{};
+ // Level up banner
+ if(lvl>S.lastLevel){
+  document.getElementById('lvlupTxt').innerHTML='Kamu naik ke <b style="color:#f5d06f">Level '+lvl+'</b> · gelar <b>'+title+'</b><br><br>Konsistensimu terukur, bukan kebetulan. 💪';
+  document.getElementById('lvlup').style.display='flex';
+ }
+
+ const tk=todayKey(),wk=weekKey();
+ const today=S.dailyLog[tk]||{},week=S.weeklyLog[wk]||{};
  const dDone=DAILY.filter(q=>today[q.id]).length;
  let h='';
+
  if(tab==='quest'){
   h+='<div class="window"><div class="ptitle">Daily Quest — '+dDone+'/'+DAILY.length+' hari ini</div>';
-  DAILY.forEach(q=>h+=qRow(q,!!today[q.id],'tDaily'));
-  h+='<div class="hint">≥3 quest selesai = streak hari ini aman.</div></div>';
+  DAILY.forEach(q=>h+=qRowH(q,!!today[q.id],'tDaily'));
+  h+='<div class="hint">≥3 quest selesai = hari produktif. Lupa centang kemarin? Buka tab Riwayat.</div></div>';
   h+='<div class="window"><div class="ptitle">Weekly Quest — minggu ini</div>';
-  WEEKLY.forEach(q=>h+=qRow(q,!!week[q.id],'tWeekly'));h+='</div>';
+  WEEKLY.forEach(q=>h+=qRowH(q,!!week[q.id],'tWeekly'));h+='</div>';
+
+ }else if(tab==='riwayat'){
+  const isCur=(histY===n.getFullYear()&&histM===n.getMonth());
+  const lastDay=isCur?n.getDate():new Date(histY,histM+1,0).getDate();
+  const atNow=isCur;
+  h+='<div class="window"><div class="mnav">'+
+   '<button class="mbtn" onclick="mNav(-1)">‹</button>'+
+   '<b>'+MONTHS[histM]+' '+histY+'</b>'+
+   '<button class="mbtn" onclick="mNav(1)" '+(atNow?'disabled':'')+'>›</button></div>';
+  // edit panel
+  if(selDate){
+   const d=S.dailyLog[selDate]||{};
+   h+='<div id="editPanel" style="border:1px solid #f5d06f;border-radius:8px;padding:12px;margin-bottom:12px">'+
+    '<div class="ptitle" style="margin-bottom:10px">✏️ '+dstrFull(selDate)+'</div>';
+   DAILY.forEach(q=>h+=qRowH(q,!!d[q.id],'tHist'));
+   h+='<div class="hint">Edit hari lampau untuk koreksi. Kebiasaan terbaik tetap: centang di hari yang sama.</div></div>';
+  }
+  let anyRow=false;
+  for(let day=lastDay;day>=1;day--){
+   const k=histY+'-'+pad(histM+1)+'-'+pad(day);
+   const dd=new Date(histY,histM,day);
+   const d=S.dailyLog[k]||{};const c=DAILY.filter(q=>d[q.id]).length;
+   anyRow=true;
+   h+='<div class="drow'+(selDate===k?' sel':'')+(k===tk?' today':'')+'" onclick="selDay(\''+k+'\')">'+
+    '<span class="dnum">'+pad(day)+'<small>'+DAYS[dd.getDay()]+(k===tk?' · ini':'')+'</small></span><span class="dots">';
+   DAILY.forEach(q=>{h+='<span class="dot'+(d[q.id]?' on':'')+'">'+q.icon+'</span>'});
+   h+='</span><span class="dcount">'+c+'/5</span></div>';
+  }
+  if(!anyRow)h+='<div class="hint">Belum ada hari di bulan ini.</div>';
+  h+='<div class="hint">Tap satu hari untuk melihat / mengedit centangannya.</div></div>';
+
+ }else if(tab==='stats'){
+  h+='<div class="window"><div class="ptitle">📊 Tingkat Penyelesaian per Quest</div>'+
+   '<div class="srow" style="font-size:11px"><span></span><b style="color:#8d97cf;font-weight:400">7 hari · 30 hari</b></div>';
+  DAILY.forEach(q=>{
+   const p7=pctQ(q.id,7),p30=pctQ(q.id,30);
+   h+='<div class="strow"><span class="stlabel"><span>'+q.icon+'</span></span>'+
+    '<span class="stbar"><i style="width:'+(p7||0)+'%"></i></span><span class="stpct">'+(p7===null?'—':p7+'%')+'</span>'+
+    '<span class="stbar"><i style="width:'+(p30||0)+'%;background:#f5d06f"></i></span><span class="stpct">'+(p30===null?'—':p30+'%')+'</span></div>';
+  });
+  h+='<div class="hint">Hijau = 7 hari terakhir, emas = 30 hari. Angka inilah ukuran perubahan pola hidupmu — naikkan pelan-pelan, bukan sempurna seketika.</div></div>';
+  const sAtNow=(statY===n.getFullYear()&&statM===n.getMonth());
+  h+='<div class="window"><div class="ptitle">📈 Quest Selesai per Hari</div>'+
+   '<div class="mnav"><button class="mbtn" onclick="sNav(-1)">‹</button>'+
+   '<b>'+MONTHS[statM]+' '+statY+'</b>'+
+   '<button class="mbtn" onclick="sNav(1)" '+(sAtNow?'disabled':'')+'>›</button></div>'+
+   barsMonth(statY,statM)+
+   '<div class="hint">Satu batang = satu hari (1–'+new Date(statY,statM+1,0).getDate()+'). Hijau ≥3 quest (hari produktif) · kuning 1–2 · garis biru = ambang 3. Geser ‹ untuk melihat bulan-bulan sebelumnya.</div></div>';
+  const xThis=xpMonth(n.getFullYear(),n.getMonth());
+  const pm=new Date(n.getFullYear(),n.getMonth()-1,1);
+  const xLast=xpMonth(pm.getFullYear(),pm.getMonth());
+  h+='<div class="window"><div class="ptitle">🗓️ Ringkasan Bulanan</div>'+
+   '<div class="srow"><span>XP '+MONTHS[n.getMonth()]+'</span><b style="color:#f5d06f">'+xThis+' XP</b></div>'+
+   '<div class="srow"><span>XP '+MONTHS[pm.getMonth()]+'</span><b>'+xLast+' XP</b></div>'+
+   '<div class="srow"><span>Hari tercatat total</span><b>'+Object.keys(S.dailyLog).length+' hari</b></div>'+
+   '<div class="srow"><span>Streak saat ini</span><b>🔥 '+streak+' hari</b></div>'+
+   '<div class="hint">Perbandingan XP antar bulan = tren produktivitas kasar. Analisis mendalam: ekspor data di tab Data, kirim ke Claude.</div></div>';
+
  }else if(tab==='goal'){
   const lw=S.weights.length?S.weights[S.weights.length-1].kg:null;
   const wPct=lw?((W_START-lw)/(W_START-W_TARGET))*100:0;
@@ -224,39 +387,57 @@ function render(){
    '<div class="srow"><span>Codex kantor terdokumentasi</span><b style="color:#f5d06f">'+S.codex+' entri</b></div>'+
    bar(S.codex/12*100,'#f5d06f')+
    '<div class="hint">Target: 12 entri dalam 3 bulan (1/minggu). Centang quest "Extract" tiap satu ilmu / SOP selesai didokumentasikan.</div></div>';
-  const fPct=S.finance.target>0?S.finance.current/S.finance.target*100:0;
+  const fCur=finCurrent();
+  const fPct=S.finance.target>0?fCur/S.finance.target*100:0;
+  const ymNow=n.getFullYear()+'-'+pad(n.getMonth()+1);
   h+='<div class="window"><div class="ptitle">🛡️ Goal 3 · Keuangan — Dana Darurat</div>'+
-   '<div class="srow"><span>Terkumpul</span><b>'+rp(S.finance.current)+' / '+rp(S.finance.target)+'</b></div>'+bar(fPct,'#8db4ff')+
-   '<div class="col"><input id="fT" placeholder="Target dana darurat (Rp)" inputmode="numeric">'+
-   '<input id="fC" placeholder="Jumlah terkumpul saat ini (Rp)" inputmode="numeric">'+
-   '<button class="btn" onclick="saveFin()">Simpan</button></div>'+
-   '<div class="hint">Aturan resign: dana darurat 3–6× pengeluaran bulanan terkumpul dulu.</div></div>';
+   '<div class="srow"><span>Terkumpul (akumulasi)</span><b>'+rp(fCur)+' / '+rp(S.finance.target)+'</b></div>'+bar(fPct,'#8db4ff')+
+   '<div class="row"><input id="fT" placeholder="Target (Rp), skrg: '+(S.finance.target?S.finance.target.toLocaleString('id-ID'):'—')+'" inputmode="numeric">'+
+   '<button class="btn" onclick="saveTarget()">Set target</button></div>'+
+   '<div class="row"><input id="fB" placeholder="Saldo awal tabungan (Rp), skrg: '+(S.finance.base?S.finance.base.toLocaleString('id-ID'):'0')+'" inputmode="numeric">'+
+   '<button class="btn ghost" onclick="saveBase()">Set saldo</button></div>'+
+   '<div class="ptitle" style="margin-top:16px">💵 Setoran Bulanan — dari Money Manager</div>'+
+   '<div class="col" style="margin-top:0">'+
+   '<input type="month" id="fM" value="'+ymNow+'" max="'+ymNow+'">'+
+   '<input id="fInc" placeholder="Income bulan itu (Rp)" inputmode="numeric">'+
+   '<input id="fExp" placeholder="Expenses bulan itu (Rp)" inputmode="numeric">'+
+   '<button class="btn" onclick="saveMonth()">Hitung surplus & akumulasi</button></div>';
+  const yms=Object.keys(S.finance.monthly).sort().reverse().slice(0,8);
+  if(yms.length){h+='<div style="margin-top:14px">';
+   yms.forEach(ym=>{const v=S.finance.monthly[ym];const sur=(v.inc||0)-(v.exp||0);
+    const[yy,mm]=ym.split('-').map(Number);
+    h+='<div class="srow"><span>'+MONTHS[mm-1]+' '+yy+'</span><b style="color:'+(sur>=0?'#6fe3b0':'#ff8b8b')+'">'+
+     (sur>=0?'+':'−')+'Rp '+Math.abs(sur).toLocaleString('id-ID')+'</b></div>'});
+   h+='</div>'}
+  h+='<div class="hint">Alur: akhir bulan buka Money Manager (tab Monthly) → salin angka Income & Expenses → setor di sini. Surplus menambah, defisit mengurangi akumulasi. Setor ulang bulan yang sama = koreksi (menimpa bulan itu saja). Aturan resign: dana darurat 3–6× pengeluaran bulanan.</div></div>';
+
  }else if(tab==='misi'){
   h+='<div class="window"><div class="ptitle">Misi Khusus — sekali selesai</div>';
-  SPECIAL.forEach(q=>h+=qRow(q,!!S.special[q.id],'tSpecial'));
+  SPECIAL.forEach(q=>h+=qRowH(q,!!S.special[q.id],'tSpecial'));
   h+='<div class="hint">Misi "Analisis lowongan" adalah kunci Goal 2: requirement yang paling sering muncul = kurikulum belajarmu.</div></div>';
+
  }else{
+  const le=S.lastExport;let leTxt='belum pernah',warn='';
+  if(le){const diff=Math.floor((new Date(tk)-new Date(le))/86400000);
+   leTxt=diff===0?'hari ini':diff+' hari lalu';if(diff>14)warn=' ⚠️'}
   h+='<div class="window"><div class="ptitle">📦 Data · Ekspor & Impor</div>'+
    '<div class="srow"><span>Total XP</span><b style="color:#f5d06f">'+xp+' XP · Lv '+lvl+'</b></div>'+
    '<div class="srow"><span>Hari tercatat</span><b>'+Object.keys(S.dailyLog).length+' hari</b></div>'+
    '<div class="srow"><span>Minggu tercatat</span><b>'+Object.keys(S.weeklyLog).length+' minggu</b></div>'+
    '<div class="srow"><span>Entri berat badan</span><b>'+S.weights.length+' entri</b></div>'+
+   '<div class="srow"><span>Terakhir ekspor</span><b>'+leTxt+warn+'</b></div>'+
    '<div class="row"><button class="btn" style="flex:1" onclick="doExport()">Ekspor</button>'+
    '<button class="btn ghost" style="flex:1" onclick="doImport()">Impor</button></div>'+
    '<div class="col"><textarea id="ioBox" placeholder="Ekspor: teks muncul di sini → salin semua → tempel ke Claude untuk analisis.\nImpor: tempel teks ekspor lama di sini → tekan Impor."></textarea></div>'+
-   '<div class="hint">Rutin: tiap 2 minggu, Ekspor → salin → kirim ke Claude untuk analisis produktivitas. Simpan juga teksnya sebagai backup pribadi (misalnya di Notes/WhatsApp ke diri sendiri).</div></div>';
+   '<div class="hint">Rutin: tiap 2 minggu, Ekspor → salin → kirim ke Claude untuk analisis produktivitas. Simpan juga teksnya sebagai backup pribadi. Tanda ⚠️ muncul kalau ekspor terakhir lewat 14 hari.</div></div>';
  }
  document.getElementById('content').innerHTML=h;
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;selDate=null;render()}));
 render();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  });
-}
+setInterval(()=>{const n=new Date();const el=document.getElementById('nowline');
+ if(el)el.textContent='📅 '+DAYS[n.getDay()]+', '+n.getDate()+' '+MONTHS[n.getMonth()]+' '+n.getFullYear()+' · '+pad(n.getHours())+':'+pad(n.getMinutes());},30000);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
 </html>
